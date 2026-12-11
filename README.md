@@ -31,3 +31,4 @@ makes that speaker work as the screen's speaker, so other plugins that need one,
 - No sound? Check that the speaker is on the connector, and that the screen is not on a base with relays.
 - This plugin has not been tried on every batch of this board yet. If yours sounds wrong or stays silent, please say so
   in an issue.
+- For the speaker to work, you need to move the resistors from R25, R26 and R27 to R21, R22, R23.

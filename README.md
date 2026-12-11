@@ -8,6 +8,7 @@ makes that speaker work as the screen's speaker, so other plugins that need one,
 - A Guition 4-inch screen (ESP32-S3-4848S040) with a small speaker on its speaker connector.
 - A screen **without** relays. On the "Y" bases with relays the same three pins drive the relays instead of the
   amplifier, so this plugin and **Guition relays** never go on one screen.
+- For the speaker to work, you need to move the resistors from R25, R26 and R27 to R21, R22, R23.
 
 ## Set up
 
@@ -31,4 +32,3 @@ makes that speaker work as the screen's speaker, so other plugins that need one,
 - No sound? Check that the speaker is on the connector, and that the screen is not on a base with relays.
 - This plugin has not been tried on every batch of this board yet. If yours sounds wrong or stays silent, please say so
   in an issue.
-- For the speaker to work, you need to move the resistors from R25, R26 and R27 to R21, R22, R23.

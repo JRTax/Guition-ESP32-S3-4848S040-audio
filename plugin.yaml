@@ -17,5 +17,26 @@ speaker:
     channel: mono
     sample_rate: 48000
 
+# How loud the speaker plays, kept over a restart: the same number in Home Assistant, in the app and on the screen's
+# settings page. The I2S speaker has no DAC to set it in, so ESPHome scales the samples (a software volume). Every sound
+# on the speaker follows it: Tap sound, the voice assistant, the test sound. 70 % at the first start: a small speaker on
+# an NS4168 is loud.
+number:
+  - platform: template
+    id: ns4168_speaker_volume
+    name: "Speaker volume"          # key speaker_volume
+    icon: "mdi:volume-high"
+    entity_category: config
+    unit_of_measurement: "%"
+    min_value: 0
+    max_value: 100
+    step: 5
+    initial_value: 70
+    restore_value: true
+    optimistic: true
+    on_value:
+      - lambda: 'id(ts_speaker).set_volume(x / 100.0f);'
+
 ns4168_speaker:
   speaker: ts_speaker
+  volume: ns4168_speaker_volume

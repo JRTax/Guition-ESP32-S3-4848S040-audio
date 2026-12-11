@@ -2,10 +2,13 @@
   "_meta": { "name": "Nederlands" },
   "screen": {
     "name": "Luidspreker",
+    "volume": "Volume",
     "test": "Testgeluid"
   },
   "app": {
     "name": "NS4168-luidspreker",
-    "summary": "De luidspreker van het Guition-scherm van 4 inch, voor Tap sound, de spraakassistent en andere plugins."
+    "summary": "De luidspreker van het Guition-scherm van 4 inch, voor Tap sound, de spraakassistent en andere plugins.",
+    "setting_volume": "Volume van de luidspreker",
+    "setting_volume_hint": "Hoe hard de luidspreker speelt, voor elk geluid erop: tikken, de spraakassistent en het testgeluid."
   }
 }

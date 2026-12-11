@@ -1,0 +1,11 @@
+{
+  "_meta": { "name": "English" },
+  "screen": {
+    "name": "Speaker",
+    "test": "Test sound"
+  },
+  "app": {
+    "name": "NS4168 speaker",
+    "summary": "The speaker of the Guition 4-inch screen, for Tap sound, the voice assistant and other plugins."
+  }
+}

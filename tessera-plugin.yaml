@@ -1,0 +1,17 @@
+# NS4168 speaker: the speaker of the Guition 4-inch screen (ESP32-S3-4848S040), an NS4168 amplifier on I2S, as the
+# screen's speaker for other plugins (the feature `speaker`, ts_speaker), plus a test sound on the screen's settings page.
+# The amplifier's pins (DOUT GPIO40, BCLK GPIO1, LRCLK GPIO2) are those of the relays of the "Y" wallbox bases, so
+# a screen uses one of the two plugins, not both.
+id: ns4168_speaker
+version: 0.1.0
+api: "0.8"
+icon: volume-high
+maintainer: your-github-name
+license: MIT
+stage: beta
+topics: [voice]
+requires:
+  esphome: 2026.6.2
+boards: [guition]
+provides: [speaker]
+flash_kb: 10

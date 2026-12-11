@@ -1,0 +1,21 @@
+# What a screen gets when it takes this plugin: the NS4168 amplifier of the Guition 4-inch screen as the screen's
+# speaker (ts_speaker, the feature `speaker`), which other plugins use (Tap sound, Voice assistant).
+# The pins are those of the board's speaker connector: DOUT GPIO40, BCLK GPIO1, LRCLK GPIO2, no MCLK. They are also the
+# pins of the relays of the "Y" wallbox bases, so this plugin and Guition relays never go on one screen.
+# The NS4168 is a mono amplifier; 48 kHz mono is what the screen's speaker plays everywhere else in Tessera.
+i2s_audio:
+  - id: ns4168_speaker_i2s
+    i2s_lrclk_pin: GPIO2
+    i2s_bclk_pin: GPIO1
+
+speaker:
+  - platform: i2s_audio
+    id: ts_speaker                  # the feature's id, never another
+    i2s_audio_id: ns4168_speaker_i2s
+    dac_type: external
+    i2s_dout_pin: GPIO40
+    channel: mono
+    sample_rate: 48000
+
+ns4168_speaker:
+  speaker: ts_speaker

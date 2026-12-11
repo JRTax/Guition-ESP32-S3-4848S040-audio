@@ -1,3 +1,5 @@
+# Be aware this is still in testing phase!
+
 # NS4168 speaker
 
 The Guition 4-inch screen (ESP32-S3-4848S040) has a speaker connector with an NS4168 amplifier behind it. This plugin

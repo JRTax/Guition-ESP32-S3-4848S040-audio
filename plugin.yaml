@@ -1,5 +1,6 @@
 # What a screen gets when it takes this plugin: the NS4168 amplifier of the Guition 4-inch screen as the screen's
-# speaker (ts_speaker, the feature `speaker`), which other plugins use (Tap sound, Voice assistant).
+# speaker (ts_speaker, the feature `speaker`), which other plugins use (Tap sound, Voice assistant), and the sounds of
+# components/ns4168_speaker/sounds/ to play on it.
 # The pins are those of the board's speaker connector: DOUT GPIO40, BCLK GPIO1, LRCLK GPIO2, no MCLK. They are also the
 # pins of the relays of the "Y" wallbox bases, so this plugin and Guition relays never go on one screen.
 # The NS4168 is a mono amplifier; 48 kHz mono is what the screen's speaker plays everywhere else in Tessera.
@@ -19,8 +20,8 @@ speaker:
 
 # How loud the speaker plays, kept over a restart: the same number in Home Assistant, in the app and on the screen's
 # settings page. The I2S speaker has no DAC to set it in, so ESPHome scales the samples (a software volume). Every sound
-# on the speaker follows it: Tap sound, the voice assistant, the test sound. 70 % at the first start: a small speaker on
-# an NS4168 is loud.
+# on the speaker follows it: Tap sound, the voice assistant, the sounds of this plugin. 70 % at the first start: a small
+# speaker on an NS4168 is loud.
 number:
   - platform: template
     id: ns4168_speaker_volume
@@ -37,6 +38,36 @@ number:
     on_value:
       - lambda: 'id(ts_speaker).set_volume(x / 100.0f);'
 
+# Playing a sound from Home Assistant: write the sound's name in the text "Play sound" (the service text.set_value),
+# and the sound plays, every time, also when the text is the same as before. "Sound status" says what happened:
+# idle, playing: <name> or unknown sound: <name>. "Stop sound" ends the sound that plays.
+text:
+  - platform: template
+    id: ns4168_speaker_play
+    name: "Play sound"              # key play_sound
+    icon: "mdi:play-circle-outline"
+    mode: text
+    min_length: 0
+    max_length: 32
+    optimistic: true
+    set_action:
+      - lambda: 'id(ns4168_speaker_main)->play(x);'
+
+text_sensor:
+  - platform: template
+    id: ns4168_speaker_status
+    name: "Sound status"            # key sound_status
+    icon: "mdi:information-outline"
+
+button:
+  - platform: template
+    name: "Stop sound"              # key stop_sound
+    icon: "mdi:stop-circle-outline"
+    on_press:
+      - lambda: 'id(ns4168_speaker_main)->stop();'
+
 ns4168_speaker:
+  id: ns4168_speaker_main
   speaker: ts_speaker
   volume: ns4168_speaker_volume
+  status: ns4168_speaker_status

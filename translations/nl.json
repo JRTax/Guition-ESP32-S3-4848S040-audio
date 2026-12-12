@@ -3,12 +3,24 @@
   "screen": {
     "name": "Luidspreker",
     "volume": "Volume",
-    "test": "Testgeluid"
+    "sound": "Geluid",
+    "play": "Geluid afspelen",
+    "playing": "Speelt",
+    "choose_sound": "Kies een geluid"
   },
   "app": {
     "name": "NS4168-luidspreker",
-    "summary": "De luidspreker van het Guition-scherm van 4 inch, voor Tap sound, de spraakassistent en andere plugins.",
+    "summary": "De luidspreker van het Guition-scherm van 4 inch, met eigen geluiden voor knoppen en automatiseringen.",
+    "tile_name": "Geluidsknop",
+    "tile_example": "Speel de deurbel",
+    "sound": "Geluid",
+    "sound_hint": "De naam van een geluid: de bestandsnaam zonder .wav, zoals deurbel. Hoofdletters en spaties mogen.",
     "setting_volume": "Volume van de luidspreker",
-    "setting_volume_hint": "Hoe hard de luidspreker speelt, voor elk geluid erop: tikken, de spraakassistent en het testgeluid."
+    "setting_volume_hint": "Hoe hard de luidspreker speelt, voor elk geluid erop: tikken, de spraakassistent en je eigen geluiden.",
+    "setting_play_sound": "Geluid afspelen",
+    "setting_play_sound_hint": "Typ de naam van een geluid en druk op Enter om het af te spelen. Home Assistant doet het hetzelfde, met text.set_value.",
+    "setting_stop_sound": "Geluid stoppen",
+    "setting_stop_sound_hint": "Stopt het geluid dat nu speelt.",
+    "setting_sound_status": "Geluidsstatus"
   }
 }

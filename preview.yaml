@@ -1,1 +1,10 @@
-# This plugin has no tiles and the bench does not build audio, so there is nothing to show here (docs/PREVIEW.md).
+# What tools/preview.py shows (docs/PREVIEW.md). This plugin brings a speaker, which the bench does not build, so it
+# shows nothing; the examples say what the tile would hold.
+tiles:
+  - tile: sound_button
+    name: Doorbell
+    options: { sound: doorbell }
+  - tile: sound_button
+    name: Test
+    options: { sound: test }
+    sizes: [1x1]

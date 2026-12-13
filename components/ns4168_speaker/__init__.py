@@ -2,8 +2,8 @@
 
 The speaker itself is ESPHome's i2s_audio speaker of plugin.yaml, with the feature's id ts_speaker, and the volume is
 the template number there. This component builds in every WAV file of sounds/ beside this file, under the file's
-name, and plays them on the speaker: from a Sound button tile, from the text "Play sound" of plugin.yaml (a Home
-Assistant automation) and from the screen's settings page.
+name, and plays them on the speaker: from the text "Play sound" of plugin.yaml (a Home Assistant automation) and
+from the screen's settings page.
 
 A sound is any WAV file of 16-bit samples, mono or stereo, at any rate: it is made mono at 48 kHz (the speaker's own
 rate) here, when the screen is built, so a file needs no preparing beyond being a WAV. The samples go into flash the
@@ -29,8 +29,8 @@ CONF_STATUS = "status"
 
 SOUNDS = Path(__file__).parent / "sounds"
 RATE = 48000  # the speaker's rate in plugin.yaml
-MAX_SECONDS = 8  # one sound
-MAX_TOTAL_SECONDS = 16  # all of them: a second of sound is 96 KB of flash
+MAX_SECONDS = 10  # one sound
+MAX_TOTAL_SECONDS = 30  # all of them: a second of sound is 96 KB of flash, and the 16 MB screen has about 7.7 MB per app
 
 ns4168_speaker_ns = cg.esphome_ns.namespace("ns4168_speaker")
 Ns4168Speaker = ns4168_speaker_ns.class_("Ns4168Speaker", cg.Component)

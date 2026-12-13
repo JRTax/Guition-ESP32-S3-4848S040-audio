@@ -1,20 +1,17 @@
 {
-  "_meta": { "name": "Nederlands" },
+  "_meta": {
+    "name": "Nederlands"
+  },
   "screen": {
     "name": "Luidspreker",
     "volume": "Volume",
     "sound": "Geluid",
     "play": "Geluid afspelen",
-    "playing": "Speelt",
-    "choose_sound": "Kies een geluid"
+    "playing": "Speelt"
   },
   "app": {
     "name": "NS4168-luidspreker",
-    "summary": "De luidspreker van het Guition-scherm van 4 inch, met eigen geluiden voor knoppen en automatiseringen.",
-    "tile_name": "Geluidsknop",
-    "tile_example": "Speel de deurbel",
-    "sound": "Geluid",
-    "sound_hint": "De naam van een geluid: de bestandsnaam zonder .wav, zoals deurbel. Hoofdletters en spaties mogen.",
+    "summary": "De luidspreker van het Guition-scherm van 4 inch, met eigen geluiden voor automatiseringen.",
     "setting_volume": "Volume van de luidspreker",
     "setting_volume_hint": "Hoe hard de luidspreker speelt, voor elk geluid erop: tikken, de spraakassistent en je eigen geluiden.",
     "setting_play_sound": "Geluid afspelen",

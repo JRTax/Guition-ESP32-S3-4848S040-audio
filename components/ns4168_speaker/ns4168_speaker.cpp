@@ -4,12 +4,6 @@
 
 namespace esphome::ns4168_speaker {
 
-using tessera::Font;
-using tessera::Tone;
-namespace ui = tessera::ui;
-
-static constexpr uint32_t ICON_VOLUME_HIGH = 0xF057E;
-
 std::string Ns4168Speaker::normalize(const std::string &text) {
   std::string out;
   bool gap = false;
@@ -77,71 +71,6 @@ bool Ns4168Speaker::settings(tessera::SettingsPage &page) {
   return true;
 }
 
-// The Sound button: a key with the speaker's icon and the tile's name (or the sound's), which plays the sound named in
-// its option when it is tapped. The icon lights while the sound plays, or turns red when there is no such sound.
-class SoundTile : public tessera::Tile {
- public:
-  explicit SoundTile(Ns4168Speaker *plugin) : plugin_(plugin) {}
-
-  void create(const tessera::TileContext &c) override {
-    width_ = c.width;
-    height_ = c.height;
-    const char *sound = c.options["sound"] | "";
-    sound_ = sound;
-    std::string words = c.name;
-    if (words.empty()) words = sound_;
-    if (words.empty()) words = plugin_->text("choose_sound");
-
-    const int gap = ui::px(4);
-    const Font glyph = ui::line_height(Font::ICON) + gap + ui::line_height(Font::BODY) <= height_ ? Font::ICON : Font::ICON_SMALL;
-    icon_ = ui::label(c.parent, glyph, theme::INK);
-    lv_obj_set_width(icon_, width_);
-    lv_obj_set_style_text_align(icon_, LV_TEXT_ALIGN_CENTER, 0);
-    ui::set_text(icon_, ui::icon(ICON_VOLUME_HIGH));
-    title_ = ui::label(c.parent, Font::BODY, theme::MUTED);
-    lv_obj_set_width(title_, width_);
-    lv_obj_set_style_text_align(title_, LV_TEXT_ALIGN_CENTER, 0);
-    ui::set_text(title_, words);
-
-    // The icon and the words under it, together in the middle of the card.
-    const int ih = ui::line_height(glyph), th = ui::line_height(Font::BODY);
-    const int top = (height_ - ih - gap - th) / 2;
-    lv_obj_set_pos(icon_, 0, top > 0 ? top : 0);
-    lv_obj_set_height(icon_, ih);
-    lv_obj_set_pos(title_, 0, (top > 0 ? top : 0) + ih + gap);
-    lv_obj_set_height(title_, th);
-  }
-
-  void on_tick(uint32_t epoch) override {
-    if (lit_ && !plugin_->playing()) {
-      lit_ = false;
-      ui::set_tone(icon_, Tone::NORMAL, theme::INK);
-    }
-  }
-
-  void on_theme() override {
-    ui::set_color(icon_, theme::INK);
-    ui::set_color(title_, theme::MUTED);
-  }
-
-  void on_tap() override {
-    const bool found = !sound_.empty() && plugin_->play(sound_);
-    ui::set_tone(icon_, found ? Tone::ACCENT : Tone::ALERT, theme::INK);
-    lit_ = true;
-  }
-
- private:
-  Ns4168Speaker *plugin_;
-  int width_ = 0, height_ = 0;
-  std::string sound_;
-  bool lit_ = false;
-  lv_obj_t *icon_{}, *title_{};
-};
-
-void Ns4168Speaker::setup() {
-  // The id is the tile's id in the manifest; the core makes a SoundTile for every card that shows one.
-  add_tile("sound_button", [this]() { return new SoundTile(this); });
-  say("idle");
-}
+void Ns4168Speaker::setup() { say("idle"); }
 
 }  // namespace esphome::ns4168_speaker

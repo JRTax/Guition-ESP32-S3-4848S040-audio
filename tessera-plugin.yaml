@@ -1,11 +1,11 @@
 # NS4168 speaker: the speaker of the Guition 4-inch screen (ESP32-S3-4848S040), an NS4168 amplifier on I2S, as the
 # screen's speaker for other plugins (the feature `speaker`, ts_speaker), with sounds of your own: every WAV file in
-# components/ns4168_speaker/sounds/ is built in under its name, and plays from a Sound button tile in Tessera, from a
-# Home Assistant automation (the text "Play sound" of the screen) or from the screen's settings page.
+# components/ns4168_speaker/sounds/ is built in under its name, and plays from a Home Assistant automation (the text
+# "Play sound" of the screen) or from the screen's settings page.
 # The amplifier's pins (DOUT GPIO40, BCLK GPIO1, LRCLK GPIO2) are those of the relays of the "Y" wallbox bases, so
 # a screen uses one of the two plugins, not both.
 id: ns4168_speaker
-version: 0.3.0
+version: 0.4.0
 api: "0.8"
 icon: volume-high
 maintainer: your-github-name
@@ -16,18 +16,7 @@ requires:
   esphome: 2026.6.2
 boards: [guition]
 provides: [speaker]
-flash_kb: 10
-
-tiles:
-  # A key that plays one of the sounds when it is tapped: on the screen alone, without Home Assistant.
-  - id: sound_button
-    name: tile_name
-    icon: volume-high
-    sizes: { min: 1x1, max: 2x2 }
-    memory: 500
-    example: tile_example
-    options:
-      - { id: sound, kind: text, label: sound, hint: sound_hint }
+flash_kb: 1750
 
 # The entities of plugin.yaml, also in the plugin's details on the screen's Plugins tab (their names as ids).
 settings:

@@ -2,7 +2,7 @@
 
 The Guition 4-inch screen (ESP32-S3-4848S040) has a speaker connector with an NS4168 amplifier behind it. This plugin
 makes that speaker work as the screen's speaker, so other plugins that need one, such as **Tap sound**, can use it. It
-also plays sounds of your own: from a button on the screen, from a Home Assistant automation, or from the settings page.
+also plays sounds of your own: from a Home Assistant automation, or from the settings page.
 
 ## What you need
 
@@ -33,15 +33,11 @@ also plays sounds of your own: from a button on the screen, from a Home Assistan
 3. Build the screen again: open the plugin on the screen's Plugins tab and press **Build again** (from GitHub, tap the
    update once you pushed).
 
-A sound may last 8 seconds, and all of them together 16 seconds: a second of sound takes 96 KB of the screen's flash,
-and the build tells you when it is too much. `test.wav` is there to try the speaker; delete it if you like.
+A sound may last 10 seconds, and all of them together 30 seconds: a second of sound takes 96 KB of the screen's flash
+(this board has room for about 7.7 MB per app), and the build tells you when it is too much. `test.wav` is there to try the speaker; delete it if you like.
 
 ## Play a sound
 
-- **From a button in Tessera.** In Layout, place the **Sound button** tile from the library's Plugins group, and type
-  the sound's name in the inspector (`doorbell`). A tap plays it, on the screen alone, without Home Assistant. The
-  tile shows the name you gave the tile, or the sound's. Its icon lights while the sound plays, and turns red when
-  there is no sound of that name.
 - **From a Home Assistant automation.** The screen's device has a text **Play sound**. Write a sound's name in it and
   the sound plays, every time, even when it is the name written before:
 

@@ -14,8 +14,8 @@
 namespace esphome::ns4168_speaker {
 
 // The plugin: the sounds of sounds/ (built in by __init__.py) played on the speaker (ts_speaker), by name. A name comes
-// from a Sound button tile, from Home Assistant (the text "Play sound" of plugin.yaml) or from the screen's settings
-// page, which also has the speaker's volume. The speaker itself is the i2s_audio speaker of plugin.yaml, and so is the
+// from Home Assistant (the text "Play sound" of plugin.yaml) or from the screen's settings page, which also has the
+// speaker's volume. The speaker itself is the i2s_audio speaker of plugin.yaml, and so is the
 // volume: a template number that sets the speaker's volume when it changes.
 class Ns4168Speaker : public Component, public tessera::Plugin {
  public:

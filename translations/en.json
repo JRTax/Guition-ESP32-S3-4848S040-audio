@@ -1,20 +1,17 @@
 {
-  "_meta": { "name": "English" },
+  "_meta": {
+    "name": "English"
+  },
   "screen": {
     "name": "Speaker",
     "volume": "Volume",
     "sound": "Sound",
     "play": "Play sound",
-    "playing": "Playing",
-    "choose_sound": "Choose a sound"
+    "playing": "Playing"
   },
   "app": {
     "name": "NS4168 speaker",
-    "summary": "The speaker of the Guition 4-inch screen, with sounds of your own for buttons and automations.",
-    "tile_name": "Sound button",
-    "tile_example": "Play the doorbell",
-    "sound": "Sound",
-    "sound_hint": "The name of a sound: the file name without .wav, such as doorbell. A capital or a space is fine.",
+    "summary": "The speaker of the Guition 4-inch screen, with sounds of your own for automations.",
     "setting_volume": "Speaker volume",
     "setting_volume_hint": "How loud the speaker plays, for every sound on it: taps, the voice assistant and your own sounds.",
     "setting_play_sound": "Play sound",
